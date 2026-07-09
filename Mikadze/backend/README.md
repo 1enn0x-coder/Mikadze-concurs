@@ -15,6 +15,8 @@ Node.js, Express, and MySQL backend for the MIKADZE e-commerce website.
 ## Run
 
 1. Make sure MySQL is running.
+2. make .env with .env.example -> (cp .env.example .env)
+3. write Your Mysql password
 
 Then run:
 
