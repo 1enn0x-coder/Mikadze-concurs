@@ -1,0 +1,227 @@
+.sf-home-hero {
+  overflow: hidden;
+  background: var(--sf-white);
+}
+
+.sf-home-hero__inner {
+  min-height: clamp(620px, 48.5vw, 760px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.sf-home-hero__content {
+  position: relative;
+  z-index: 5;
+  min-width: 0;
+  padding-block: 72px;
+}
+
+.sf-home-hero__title {
+  max-width: 520px;
+  color: var(--sf-ink);
+  font-size: clamp(40px, 4.3vw, 56px);
+  font-weight: 600;
+  line-height: 1.0714;
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
+}
+
+.sf-home-hero__copy {
+  max-width: 500px;
+  margin-top: 22px;
+  color: var(--sf-ink);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+.sf-home-hero__actions {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.storefront-app .sf-home-hero__cta {
+  width: 100%;
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 1px solid var(--sf-black);
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.055em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.storefront-app .sf-home-hero__cta--primary {
+  background: var(--sf-black);
+  color: var(--sf-white);
+}
+
+.storefront-app .sf-home-hero__cta--primary:hover {
+  background: #202020;
+  color: var(--sf-white);
+}
+
+.storefront-app .sf-home-hero__cta--secondary {
+  background: var(--sf-white);
+  color: var(--sf-black);
+}
+
+.storefront-app .sf-home-hero__cta--secondary:hover {
+  background: var(--sf-black);
+  color: var(--sf-white);
+}
+
+/*
+ * One artwork coordinate system at every viewport size.
+ * The stage changes size, but its aspect ratio and all garment percentages stay fixed,
+ * so the collage behaves like a single responsive image instead of jumping at breakpoints.
+ */
+.sf-home-hero__art {
+  --hero-release: max(0px, calc((100vw - var(--sf-container)) / 2));
+  --hero-right-space: 40px;
+  --hero-usable-release: max(
+    0px,
+    calc(var(--hero-release) - var(--hero-right-space))
+  );
+
+  position: relative;
+  width: min(760px, calc(100% + var(--hero-usable-release)));
+  aspect-ratio: 584 / 632;
+  min-width: 0;
+  margin-right: calc(var(--hero-usable-release) * -1);
+  align-self: center;
+  justify-self: end;
+  isolation: isolate;
+}
+
+.sf-home-hero__art::before {
+  content: "";
+  position: absolute;
+  inset: 3% -2% 7% 0;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 56% 58%,
+      rgba(17, 17, 17, 0.055) 0%,
+      rgba(17, 17, 17, 0.032) 32%,
+      rgba(17, 17, 17, 0.012) 55%,
+      rgba(17, 17, 17, 0) 72%
+    );
+  pointer-events: none;
+}
+
+.sf-home-hero__piece {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  transform-origin: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.sf-home-hero__piece--sweatshirt {
+  z-index: 1;
+  top: 3%;
+  left: 5.8%;
+  width: 41.1%;
+  transform: rotate(-7deg);
+  filter:
+    drop-shadow(0 5px 11px rgba(17, 17, 17, 0.11))
+    drop-shadow(10px 16px 32px rgba(17, 17, 17, 0.13));
+}
+
+.sf-home-hero__piece--tee {
+  z-index: 3;
+  top: 20.9%;
+  left: 52.4%;
+  width: 42.8%;
+  transform: rotate(14deg);
+  filter:
+    drop-shadow(0 6px 13px rgba(17, 17, 17, 0.13))
+    drop-shadow(12px 18px 34px rgba(17, 17, 17, 0.16));
+}
+
+.sf-home-hero__piece--hoodie {
+  z-index: 2;
+  top: 36.7%;
+  left: 10.4%;
+  width: 58.2%;
+  transform: rotate(15deg);
+  filter:
+    drop-shadow(0 8px 16px rgba(17, 17, 17, 0.15))
+    drop-shadow(14px 24px 42px rgba(17, 17, 17, 0.19));
+}
+
+@media (max-width: 820px) {
+  .sf-home-hero__inner {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sf-home-hero__content {
+    max-width: 600px;
+    padding-block: 64px 0;
+  }
+
+  .sf-home-hero__title {
+    max-width: 560px;
+  }
+
+  .sf-home-hero__art {
+    width: min(100%, 560px);
+    margin-top: 24px;
+    margin-right: 0;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .sf-home-hero__content {
+    padding-top: 56px;
+  }
+
+  .sf-home-hero__title {
+    font-size: clamp(36px, 10.4vw, 44px);
+    line-height: 1.08;
+  }
+
+  .sf-home-hero__copy {
+    max-width: 440px;
+    margin-top: 18px;
+  }
+
+  .sf-home-hero__actions {
+    width: min(100%, 250px);
+    margin-top: 28px;
+  }
+
+  .storefront-app .sf-home-hero__cta {
+    min-height: 48px;
+  }
+
+  .sf-home-hero__art {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storefront-app .sf-home-hero__cta {
+    transition: none;
+  }
+}

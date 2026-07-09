@@ -1,0 +1,226 @@
+.sf-not-found {
+  display: flex;
+  align-items: center;
+  min-height: 72vh;
+  padding-block: 88px 132px;
+  background: var(--sf-white);
+}
+
+.sf-not-found__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(420px, 1.1fr);
+  gap: 72px;
+  align-items: stretch;
+}
+
+.sf-not-found__copy {
+  align-self: center;
+  max-width: 560px;
+  padding-block: 28px;
+}
+
+.sf-not-found__eyebrow {
+  margin: 0 0 18px;
+  color: var(--sf-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf-not-found__title {
+  margin: 0;
+  color: var(--sf-ink);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.sf-not-found__body {
+  max-width: 470px;
+  margin: 24px 0 0;
+  color: var(--sf-text-secondary);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.sf-not-found__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.storefront-app .sf-not-found__shop,
+.storefront-app .sf-not-found__shop:hover,
+.storefront-app .sf-not-found__shop:visited,
+.storefront-app .sf-not-found__shop:focus-visible {
+  min-width: 176px;
+  color: var(--sf-white);
+}
+
+.storefront-app .sf-not-found__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+  color: var(--sf-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.storefront-app .sf-not-found__home span {
+  transition: transform 160ms ease;
+}
+
+.storefront-app .sf-not-found__home:hover span {
+  transform: translateX(4px);
+}
+
+.sf-not-found__visual {
+  position: relative;
+  min-height: 430px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  padding: 24px;
+  background: var(--sf-ink);
+  color: var(--sf-white);
+}
+
+.sf-not-found__visual::before,
+.sf-not-found__visual::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.2;
+}
+
+.sf-not-found__visual::before {
+  inset: 0 50% 0 auto;
+  width: 1px;
+  background: var(--sf-white);
+}
+
+.sf-not-found__visual::after {
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--sf-white);
+}
+
+.sf-not-found__visual-topline,
+.sf-not-found__visual-bottomline {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: #9d9d9d;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf-not-found__code {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  justify-self: center;
+  color: var(--sf-white);
+  font-size: clamp(112px, 15vw, 212px);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.08em;
+}
+
+@media (max-width: 1100px) {
+  .sf-not-found__layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(380px, 1fr);
+    gap: 48px;
+  }
+}
+
+@media (max-width: 820px) {
+  .sf-not-found {
+    padding-block: 72px 112px;
+  }
+
+  .sf-not-found__layout {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .sf-not-found__copy {
+    max-width: 620px;
+    padding-block: 0;
+  }
+
+  .sf-not-found__visual {
+    min-height: 360px;
+  }
+
+  .sf-not-found__code {
+    font-size: clamp(112px, 30vw, 190px);
+  }
+}
+
+@media (max-width: 600px) {
+  .sf-not-found {
+    min-height: 0;
+    padding-block: 64px 96px;
+  }
+
+  .sf-not-found__layout {
+    gap: 44px;
+  }
+
+  .sf-not-found__title {
+    font-size: 42px;
+  }
+
+  .sf-not-found__body {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  .sf-not-found__actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .storefront-app .sf-not-found__shop {
+    width: 100%;
+  }
+
+  .storefront-app .sf-not-found__home {
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  .sf-not-found__visual {
+    min-height: 300px;
+    padding: 18px;
+  }
+
+  .sf-not-found__visual-topline,
+  .sf-not-found__visual-bottomline {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  .sf-not-found__code {
+    font-size: clamp(104px, 38vw, 150px);
+  }
+}
